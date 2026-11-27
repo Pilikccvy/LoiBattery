@@ -1,0 +1,19 @@
+name: Build LogiBattery
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build release exe
+        run: cargo build --release
+      - name: Upload LogiBattery.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: LogiBattery-Windows
+          path: target/release/LogiBattery.exe
